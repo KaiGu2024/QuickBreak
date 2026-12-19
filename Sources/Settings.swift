@@ -10,7 +10,7 @@ func runningFromTemporaryPlace() -> Bool {
 
 /// Start at login through a LaunchAgent, which also restarts the app after a crash.
 enum LoginItem {
-    private static let label = Bundle.main.bundleIdentifier ?? "deskguard"
+    private static let label = Bundle.main.bundleIdentifier ?? "quickbreak"
     private static let url = home.appendingPathComponent("Library/LaunchAgents/\(label).plist")
     private static var program: String { return Bundle.main.executablePath ?? "" }
 
@@ -34,7 +34,7 @@ enum LoginItem {
 
     /// Points the login item at the app's current place, in case it was moved.
     static func refreshPath() {
-        if ProcessInfo.processInfo.environment["DESKGUARD_HOME"] != nil { return }   // a test run
+        if ProcessInfo.processInfo.environment["QUICKBREAK_HOME"] != nil { return }   // a test run
         guard let d = NSDictionary(contentsOf: url), let args = d["ProgramArguments"] as? [String] else { return }
         if args.first != program { try? set(true) }
     }
@@ -130,15 +130,15 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     /// Lays the window out in the current language.
     private func fill(_ w: NSWindow) {
         func label(_ s: String) -> NSTextField { return NSTextField(labelWithString: s) }
-        w.title = L("DeskGuard 设置", "DeskGuard Settings")
+        w.title = L("QuickBreak 设置", "QuickBreak Settings")
         login.title = L("开机时自动启动", "Start at login")
         track.title = L("记录在用哪个软件，生成工作报告", "Record which app is in use, for the work report")
         sites.title = L("同时记录浏览器当前网站的域名（不记完整网址）", "Also record the browser's current site (domain only, never the full address)")
         problem.stringValue = ""
 
         let intro = NSTextField(wrappingLabelWithString: L(
-            "DeskGuard 在菜单栏运行（🧍 图标），定时提醒你起身活动和喝水，并给每天的工作打分。\n\n摄像头只在休息页打开时使用，用来确认你做了动作；画面不保存。所有记录只存在这台电脑上。",
-            "DeskGuard lives in the menu bar (the 🧍 icon). It reminds you to move and drink water, and scores each work day.\n\nThe camera is used only while a break screen is open, to check that you did the moves. No images are saved, and all records stay on this Mac."))
+            "QuickBreak 在菜单栏运行（🧍 图标），定时提醒你起身活动和喝水，并给每天的工作打分。\n\n摄像头只在休息页打开时使用，用来确认你做了动作；画面不保存。所有记录只存在这台电脑上。",
+            "QuickBreak lives in the menu bar (the 🧍 icon). It reminds you to move and drink water, and scores each work day.\n\nThe camera is used only while a break screen is open, to check that you did the moves. No images are saved, and all records stay on this Mac."))
         intro.preferredMaxLayoutWidth = 480
         intro.widthAnchor.constraint(equalToConstant: 480).isActive = true
 

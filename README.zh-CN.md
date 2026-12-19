@@ -1,10 +1,10 @@
-# DeskGuard
+# QuickBreak
 
 [English](README.md) | 中文
 
 给整天坐在电脑前的人用的 Mac 菜单栏小工具：到点让你站起来活动，用摄像头确认你真的动了；顺便提醒喝水，并给每天的工作打分。
 
-**[下载最新版 DMG](https://github.com/poliscinotdatasci/DeskGuard/releases/latest)** · 需要 macOS 11 或更新版本，Apple 芯片和 Intel 都可以用 · 界面有中文和英文
+**[下载最新版 DMG](https://github.com/poliscinotdatasci/QuickBreak/releases/latest)** · 需要 macOS 11 或更新版本，Apple 芯片和 Intel 都可以用 · 界面有中文和英文
 
 ![工作报告，图中是虚构的示例数据](docs/report.jpg)
 
@@ -27,14 +27,14 @@
 
 ## 安装
 
-1. 下载 DMG，打开后把 DeskGuard 拖进「应用程序」。
+1. 下载 DMG，打开后把 QuickBreak 拖进「应用程序」。
 2. 从「应用程序」里打开它。**第一次会被 macOS 拦下**，因为这个软件没有购买苹果的开发者签名。如果你信任它：
    1. 在提示框里点「完成」。
-   2. 打开「系统设置 → 隐私与安全性」，往下找到 DeskGuard，点「仍要打开」，输入电脑密码。
+   2. 打开「系统设置 → 隐私与安全性」，往下找到 QuickBreak，点「仍要打开」，输入电脑密码。
 3. 选择语言，在弹出的设置窗口里填好体重，点「保存」。语言以后可以在「设置…」里更改。
 4. 点菜单栏的 🧍 →「现在休息一下」，试做一次。站远一点，让摄像头能看到膝盖，识别会更准。
 
-找不到菜单栏图标时（例如被刘海挡住），再打开一次 DeskGuard，会直接弹出设置窗口。
+找不到菜单栏图标时（例如被刘海挡住），再打开一次 QuickBreak，会直接弹出设置窗口。
 
 不放心下载的文件，也可以[自己编译](#自己编译)。
 
@@ -47,7 +47,7 @@
 
 ## 隐私
 
-- 没有账号，没有服务器，程序不联网。所有记录都在你自己的电脑上：`~/Library/Application Support/DeskGuard/`。
+- 没有账号，没有服务器，程序不联网。所有记录都在你自己的电脑上：`~/Library/Application Support/QuickBreak/`。
 - 摄像头只在休息页打开时使用，画面不保存。
 - 浏览器只记域名（如 `github.com`），不记完整网址和标题。在设置里可以关掉网站记录，或者关掉整个工作记录。
 
@@ -72,16 +72,16 @@
 ## 卸载
 
 1. 在「设置…」里取消「开机时自动启动」并保存，再从菜单退出。
-2. 删除「应用程序」里的 DeskGuard。
-3. 不想保留记录的话，再删除 `~/Library/Application Support/DeskGuard`。
+2. 删除「应用程序」里的 QuickBreak。
+3. 不想保留记录的话，再删除 `~/Library/Application Support/QuickBreak`。
 
 ## 自己编译
 
 只需要 Xcode 命令行工具（`xcode-select --install`），没有第三方依赖：
 
 ```bash
-git clone https://github.com/poliscinotdatasci/DeskGuard.git
-cd DeskGuard
+git clone https://github.com/poliscinotdatasci/QuickBreak.git
+cd QuickBreak
 ./build.sh
 ```
 
@@ -91,5 +91,8 @@ cd DeskGuard
 
 - 动作识别靠普通摄像头估算，偶尔会认错。认不出来时，点休息页上的「跳过」即可。
 - 这里的动作和喝水量只是一般建议，不是医疗意见。有伤病，或做动作时感到疼痛，请停下来并咨询医生。
+
+- QuickBreak 在 0.3 版以前叫 DeskGuard。新版会自动接管旧记录和设置，之后可以把「应用程序」里的 DeskGuard 删掉。
+- 与 App Store 上同名的 iPhone 软件无关。
 
 [MIT 许可证](LICENSE)

@@ -18,7 +18,7 @@ final class ActivityTracker {
 
     // Processes whose assertions never count as media.
     private let ignoredProcs: Set<String> = [
-        "coreaudiod", "powerd", "WindowServer", "DeskGuard", "caffeinate", "sharingd",
+        "coreaudiod", "powerd", "WindowServer", "QuickBreak", "caffeinate", "sharingd",
         "backupd", "backupd-helper", "mds_stores", "WeType",
     ]
     // Apps where a display-sleep assertion means a video is playing.

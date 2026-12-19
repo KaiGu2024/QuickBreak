@@ -77,7 +77,7 @@ final class SkeletonView: NSView {
 
 final class PoseEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     let session = AVCaptureSession()
-    private let queue = DispatchQueue(label: "deskguard.pose")
+    private let queue = DispatchQueue(label: "quickbreak.pose")
     private var frame = 0
     var onUpdate: ((PoseReading) -> Void)?
 

@@ -1,7 +1,7 @@
 import AppKit
 import AVFoundation
 
-// DeskGuard: stand-up breaks, water reminders and a work-time score, in the menu bar.
+// QuickBreak: stand-up breaks, water reminders and a work-time score, in the menu bar.
 // The camera and pose model run only while a break screen is up.
 
 // MARK: - App
@@ -224,7 +224,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc func quit() { logEvent("app_quit"); NSApp.terminate(nil) }
 }
 
-// `DeskGuard --report-html` prints the report page and exits.
+// `QuickBreak --report-html` prints the report page and exits.
 if CommandLine.arguments.contains("--report-html") {
     prepareFiles()
     english = Config.load().language == "en"
@@ -237,12 +237,14 @@ let app = NSApplication.shared
 app.setActivationPolicy(.accessory)
 if runningFromTemporaryPlace() {
     let a = NSAlert()
-    a.messageText = L("请先把 DeskGuard 拖进「应用程序」文件夹", "Drag DeskGuard into your Applications folder first")
+    a.messageText = L("请先把 QuickBreak 拖进「应用程序」文件夹", "Drag QuickBreak into your Applications folder first")
     a.informativeText = L("直接从安装盘里打开的话，开机自启和权限都会失效。拖过去以后，从「应用程序」里再打开一次。", "Start at login and permissions don't work when it runs from the disk image. Once it is copied, open it again from Applications.")
     app.activate(ignoringOtherApps: true)
     a.runModal()
     exit(0)
 }
+migrateFromDeskGuard()
+english = Config.load().language == "en"
 let firstRun = !FileManager.default.fileExists(atPath: configURL.path)
 prepareFiles()
 if firstRun { askLanguage() }

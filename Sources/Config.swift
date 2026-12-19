@@ -4,10 +4,10 @@ import Foundation
 
 let home = FileManager.default.homeDirectoryForCurrentUser
 
-/// Everything the app stores. DESKGUARD_HOME points it elsewhere, for testing.
+/// Everything the app stores. QUICKBREAK_HOME points it elsewhere, for testing.
 let baseDir: URL = {
-    if let p = ProcessInfo.processInfo.environment["DESKGUARD_HOME"] { return URL(fileURLWithPath: p) }
-    return home.appendingPathComponent("Library/Application Support/DeskGuard")
+    if let p = ProcessInfo.processInfo.environment["QUICKBREAK_HOME"] { return URL(fileURLWithPath: p) }
+    return home.appendingPathComponent("Library/Application Support/QuickBreak")
 }()
 let configURL = baseDir.appendingPathComponent("config.json")
 let rulesURL = baseDir.appendingPathComponent("rules.json")

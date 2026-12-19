@@ -373,7 +373,7 @@ final class ReportWindow: NSObject, NSWindowDelegate {
             DispatchQueue.main.async {
                 self.running = false
                 if let h = html { self.web?.loadHTMLString(h, baseURL: nil) }
-                else { self.message(L("rules.json 读不出来，可能是改的时候格式写错了。<br>可以在菜单里点「打开数据文件夹」检查，或者删掉它再重启 DeskGuard，恢复默认规则。", "rules.json can't be read; there may be a typo in it.<br>Check it with Open Data Folder in the menu, or delete it and restart DeskGuard to get the default rules back.")) }
+                else { self.message(L("rules.json 读不出来，可能是改的时候格式写错了。<br>可以在菜单里点「打开数据文件夹」检查，或者删掉它再重启 QuickBreak，恢复默认规则。", "rules.json can't be read; there may be a typo in it.<br>Check it with Open Data Folder in the menu, or delete it and restart QuickBreak to get the default rules back.")) }
             }
         }
     }

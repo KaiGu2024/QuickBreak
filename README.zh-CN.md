@@ -1,3 +1,13 @@
+# QuickBreak Windows 和安卓网页应用
+
+**[打开并安装](https://kaigu2024.github.io/QuickBreak/)** · [下载独立 HTML](https://github.com/KaiGu2024/QuickBreak/releases/latest/download/QuickBreak.html)
+
+在 Windows 上使用 Edge 或 Chrome，安卓上使用 Chrome，点“安装”或在浏览器菜单选择“添加到主屏幕”。首次加载后可离线使用基本功能。选择“开始专注”后计时并提醒饮水，点“现在休息”可体验四个动作。摄像头检测按需联网加载模型，视频在本机处理，也可手动完成。
+
+本版按计时记录评分，不监控应用、会议或离开状态，不锁屏。请保持一个窗口开启，后台休眠可能导致提醒延迟，关闭后无法通知。记录保存在浏览器内。独立文件与网页的记录分开保存。
+
+## 原版 macOS 说明
+
 # QuickBreak
 
 <p align="center">

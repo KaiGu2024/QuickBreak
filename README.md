@@ -1,3 +1,19 @@
+# QuickBreak for Windows and Android
+
+**[Open & install](https://kaigu2024.github.io/QuickBreak/)** · [Download standalone HTML](https://github.com/KaiGu2024/QuickBreak/releases/latest/download/QuickBreak.html) · [中文](README.zh-CN.md)
+
+1. Open in Edge or Chrome on Windows, or Chrome on Android. Choose **Install** or use the browser's Install app / Add to Home screen menu. Wait for the first load to finish before going offline.
+2. Select **Start focus**. Water reminders and the break timer run during timed work. **Take a break** previews a routine immediately. Choose English or 中文 in the header.
+3. Keep one window open. The browser can delay notifications while suspended. Closing the app stops alerts. On reopening, an active timer counts elapsed time up to its next break.
+
+This fork adapts the MIT-licensed [Mac app](https://github.com/poliscinotdatasci/QuickBreak). The web version uses your timer for scoring and stores history in this browser. It cannot track active apps, detect calls, enforce a screen lock or subtract idle time. Changing the daily goal also recalculates past scores.
+
+**Camera is optional.** Choose Check with camera during a break to load [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/web_js) from jsDelivr and Google. Video stays on device. Detection can miss or miscount poses. You can always finish manually. Skip uncomfortable exercises. Use the hosted version for permissions and installation. The downloaded HTML opens directly on Windows, with separate browser storage.
+
+For development serve `docs/` on localhost. Run `node pack.cjs` to build the single file in `dist/`. Increment the cache version in `docs/sw.js` for updates.
+
+## Original macOS documentation
+
 # QuickBreak
 
 <p align="center">

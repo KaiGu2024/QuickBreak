@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123e34">
+<title>QuickBreak</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header><h1><img src="icon-192.png" alt=""> QuickBreak</h1>
+<nav><button id="install" data-zh="安装">Install</button><button id="lang">中文</button></nav></header>
+<main>
+<section class="hero">
+<div class="ring" id="ring"><div><small data-zh="距离休息">NEXT BREAK</small><strong id="clock">50:00</strong><span id="status"></span></div></div>
+<div class="actions">
+<h2 id="greeting"></h2>
+<p data-zh="保持应用开启。系统省电或后台休眠可能导致提醒延迟。">Keep this window open. Battery saver or background suspension can delay alerts.</p>
+<div class="row"><button id="toggle"></button><button id="now" data-zh="现在休息">Take a break</button></div>
+<button id="notify"></button>
+</div></section>
+<div class="cards">
+<section><small data-zh="今日饮水">WATER TODAY</small>
+<h2 id="total"></h2><progress id="water"></progress>
+<p id="reminder" role="status"></p>
+<div class="row"><button id="drink"></button><button id="undo" data-zh="撤销">Undo</button><button id="later" data-zh="15 分钟后">In 15 min</button></div></section>
+<section><small data-zh="今日专注">TODAY’S FOCUS</small>
+<h2 id="score"></h2><progress id="points" max="100"></progress>
+<p id="summary"></p>
+<details><summary data-zh="查看历史和评分规则">History & scoring</summary>
+<p data-zh="计时专注时长最多 70 分。每连续专注 25 分钟加 6 分，最多 30 分。">Up to 70 points for time toward your daily goal and 6 per uninterrupted 25-minute block, up to 30.</p>
+<div id="history"></div></details></section>
+</div>
+<details class="settings"><summary data-zh="计时与饮水设置">Timer & water settings</summary>
+<form id="settings">
+<label><span data-zh="每轮专注（分钟）">Focus interval (min)</span><input id="focusMin" type="number" min="1" max="240" required></label>
+<label><span data-zh="每日目标（分钟）">Daily focus goal (min)</span><input id="goal" type="number" min="1" max="1440" required></label>
+<label><span data-zh="饮水间隔（分钟）">Water interval (min)</span><input id="waterMin" type="number" min="1" max="720" required></label>
+<label><span data-zh="每杯（毫升）">Cup size (ml)</span><input id="cup" type="number" min="1" max="2000" required></label>
+<label><span data-zh="饮水目标（毫升）">Water goal (ml)</span><input id="target" type="number" min="1" max="10000" required></label>
+<button data-zh="保存并重置计时">Save & reset timers</button>
+</form></details>
+<footer>QuickBreak · <a href="license.txt" data-zh="开源许可">MIT license</a> · <a href="https://github.com/KaiGu2024/QuickBreak">GitHub</a></footer>
+</main>
+<dialog id="routine" aria-labelledby="move">
+<small id="step"></small><h2 id="move"></h2><p id="cue"></p>
+<div id="preview" hidden><video muted playsinline></video><canvas></canvas></div>
+<p role="status" id="check"></p>
+<button id="camera"></button>
+<p data-zh="可选摄像头检测。需联网加载模型，视频仅在设备上处理。动作不适请跳过。">Optional camera check downloads a model and processes frames on this device. Skip anything uncomfortable.</p>
+<div class="row"><button id="done" data-zh="完成动作">Done</button><button id="skip" data-zh="跳过">Skip</button><button id="snooze" data-zh="推迟 5 分钟">Snooze 5 min</button></div>
+</dialog>
+<dialog id="instructions"><h2 data-zh="安装应用">Install QuickBreak</h2>
+<p data-zh="在 Windows 的 Edge 或安卓的 Chrome 打开下方网页。使用地址栏或菜单中的“安装应用”或“添加到主屏幕”。">Open the link in Edge on Windows or Chrome on Android. Use Install app or Add to Home screen from the browser menu.</p>
+<p><a href="https://kaigu2024.github.io/QuickBreak/">kaigu2024.github.io/QuickBreak/</a></p>
+<form method="dialog"><button data-zh="关闭">Close</button></form></dialog>
+<script src="pose.js"></script>
+<script src="app.js"></script>
+<script src="install.js"></script>
+</body></html>

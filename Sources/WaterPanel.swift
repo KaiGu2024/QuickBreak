@@ -35,8 +35,8 @@ final class WaterPanel {
         label.maximumNumberOfLines = 2
         let drink = ClosureTarget(onDrink), snooze = ClosureTarget(onSnooze)
         targets = [drink, snooze]
-        let b1 = NSButton(title: "喝了 ✓", target: drink, action: #selector(ClosureTarget.fire))
-        let b2 = NSButton(title: "\(snoozeMin) 分钟后", target: snooze, action: #selector(ClosureTarget.fire))
+        let b1 = NSButton(title: L("喝了 ✓", "Done ✓"), target: drink, action: #selector(ClosureTarget.fire))
+        let b2 = NSButton(title: L("\(snoozeMin) 分钟后", "In \(snoozeMin) min"), target: snooze, action: #selector(ClosureTarget.fire))
         b1.bezelStyle = .rounded
         b2.bezelStyle = .rounded
         b1.keyEquivalent = ""

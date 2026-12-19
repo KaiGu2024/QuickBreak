@@ -7,7 +7,7 @@ import AVFoundation
 // MARK: - App
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    var cfg = Config.load()
+    var cfg = Config.load() { didSet { english = cfg.language == "en" } }
     let tick = 20.0
     var status: NSStatusItem!
     var tickTimer: Timer?
@@ -127,7 +127,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func showWater() {
-        let text = "喝一杯水（\(cfg.cupML) ml）\n今天 \(cups) / \(cfg.cupsTarget) 杯"
+        let text = L("喝一杯水（\(cfg.cupML) ml）\n今天 \(cups) / \(cfg.cupsTarget) 杯", "Drink a cup of water (\(cfg.cupML) ml)\nToday: \(cups) / \(cfg.cupsTarget) cups")
         water.show(text: text, snoozeMin: Int(cfg.waterSnoozeMin), onDrink: { [weak self] in self?.drink() },
                    onSnooze: { [weak self] in self?.snoozeWater() })
     }
@@ -154,36 +154,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         status.button?.title = paused ? "🔕 💧\(cups)/\(cfg.cupsTarget)"
                                       : "🧍\(toBreak)′ 💧\(cups)/\(cfg.cupsTarget)"
         let m = NSMenu()
-        let info = NSMenuItem(title: "今天：休息 \(breaks) 次 · 喝水 \(cups)/\(cfg.cupsTarget) 杯", action: nil, keyEquivalent: "")
+        let info = NSMenuItem(title: L("今天：休息 \(breaks) 次 · 喝水 \(cups)/\(cfg.cupsTarget) 杯", "Today: breaks \(breaks) · water \(cups)/\(cfg.cupsTarget) cups"), action: nil, keyEquivalent: "")
         info.isEnabled = false
         m.addItem(info)
         if let u = dndUntil, dndActive {
-            let t = u == Date.distantFuture ? "免打扰中（直到关闭）" : "免打扰到 " + timeString(u)
+            let t = u == Date.distantFuture ? L("免打扰中（直到关闭）", "Do not disturb (until turned off)") : L("免打扰到 ", "Do not disturb until ") + timeString(u)
             let i = NSMenuItem(title: t, action: nil, keyEquivalent: "")
             i.isEnabled = false
             m.addItem(i)
         } else if systemFocusOn() {
-            let i = NSMenuItem(title: "系统专注模式开启中，提醒已暂停", action: nil, keyEquivalent: "")
+            let i = NSMenuItem(title: L("系统专注模式开启中，提醒已暂停", "Focus mode is on, reminders paused"), action: nil, keyEquivalent: "")
             i.isEnabled = false
             m.addItem(i)
         }
         m.addItem(.separator())
-        add(m, "现在休息一下", #selector(menuBreak))
-        add(m, "记录喝了一杯水", #selector(menuDrink))
+        add(m, L("现在休息一下", "Take a Break Now"), #selector(menuBreak))
+        add(m, L("记录喝了一杯水", "Log a Cup of Water"), #selector(menuDrink))
         m.addItem(.separator())
         if dndActive {
-            add(m, "结束免打扰", #selector(dndOff))
+            add(m, L("结束免打扰", "End Do Not Disturb"), #selector(dndOff))
         } else {
-            add(m, "免打扰 1 小时", #selector(dnd1))
-            add(m, "免打扰 2 小时", #selector(dnd2))
-            add(m, "免打扰，直到我关闭", #selector(dndForever))
+            add(m, L("免打扰 1 小时", "Do Not Disturb for 1 Hour"), #selector(dnd1))
+            add(m, L("免打扰 2 小时", "Do Not Disturb for 2 Hours"), #selector(dnd2))
+            add(m, L("免打扰，直到我关闭", "Do Not Disturb Until I Turn It Off"), #selector(dndForever))
         }
         m.addItem(.separator())
-        add(m, "工作报告与历史", #selector(openReport))
-        add(m, "设置…", #selector(openSettings))
-        add(m, "重新载入设置文件", #selector(reload))
-        add(m, "打开数据文件夹", #selector(openFolder))
-        add(m, "退出", #selector(quit))
+        add(m, L("工作报告与历史", "Work Report and History"), #selector(openReport))
+        add(m, L("设置…", "Settings…"), #selector(openSettings))
+        add(m, L("重新载入设置文件", "Reload Settings File"), #selector(reload))
+        add(m, L("打开数据文件夹", "Open Data Folder"), #selector(openFolder))
+        add(m, L("退出", "Quit"), #selector(quit))
         status.menu = m
     }
 
@@ -227,22 +227,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 // `DeskGuard --report-html` prints the report page and exits.
 if CommandLine.arguments.contains("--report-html") {
     prepareFiles()
+    english = Config.load().language == "en"
     print((try? Report(Config.load()).page()) ?? "report failed")
     exit(0)
 }
 
+english = Config.load().language == "en"
 let app = NSApplication.shared
 app.setActivationPolicy(.accessory)
 if runningFromTemporaryPlace() {
     let a = NSAlert()
-    a.messageText = "请先把 DeskGuard 拖进「应用程序」文件夹"
-    a.informativeText = "直接从安装盘里打开的话，开机自启和权限都会失效。拖过去以后，从「应用程序」里再打开一次。"
+    a.messageText = L("请先把 DeskGuard 拖进「应用程序」文件夹", "Drag DeskGuard into your Applications folder first")
+    a.informativeText = L("直接从安装盘里打开的话，开机自启和权限都会失效。拖过去以后，从「应用程序」里再打开一次。", "Start at login and permissions don't work when it runs from the disk image. Once it is copied, open it again from Applications.")
     app.activate(ignoringOtherApps: true)
     a.runModal()
     exit(0)
 }
 let firstRun = !FileManager.default.fileExists(atPath: configURL.path)
 prepareFiles()
+if firstRun { askLanguage() }
 let delegate = AppDelegate()
 app.delegate = delegate
 app.run()

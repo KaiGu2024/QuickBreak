@@ -1,0 +1,2 @@
+NSAppleEventsUsageDescription = "讀取瀏覽器目前分頁的網站網域，用來區分工作網站和影片網站。只記網域，不記完整網址。";
+NSCameraUsageDescription = "休息時用相機確認你做了起身動作。畫面只在本機處理，不儲存。";

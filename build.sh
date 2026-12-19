@@ -3,7 +3,7 @@
 # Needs only the Xcode Command Line Tools: xcode-select --install
 set -e
 cd "$(dirname "$0")"
-VERSION=0.1.0
+VERSION=0.2.0
 BUNDLE_ID=io.github.poliscinotdatasci.deskguard
 SDK="$(xcrun --show-sdk-path)"
 APP=dist/DeskGuard.app
@@ -18,7 +18,7 @@ lipo -create dist/tmp/DeskGuard-arm64 dist/tmp/DeskGuard-x86_64 -output "$APP/Co
 swiftc -sdk "$SDK" scripts/icon.swift -o dist/tmp/icon
 dist/tmp/icon dist/tmp/AppIcon.iconset
 iconutil -c icns dist/tmp/AppIcon.iconset -o "$APP/Contents/Resources/AppIcon.icns"
-cp Resources/rules.json "$APP/Contents/Resources/"
+cp -R Resources/rules.json Resources/zh-Hans.lproj Resources/zh-Hant.lproj "$APP/Contents/Resources/"
 
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -29,13 +29,13 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleExecutable</key><string>DeskGuard</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>CFBundleShortVersionString</key><string>$VERSION</string>
   <key>CFBundleVersion</key><string>$VERSION</string>
   <key>LSMinimumSystemVersion</key><string>11.0</string>
   <key>LSUIElement</key><true/>
-  <key>NSAppleEventsUsageDescription</key><string>读取浏览器当前标签页的网站域名，用来区分工作网站和视频网站。只记域名，不记完整网址。</string>
-  <key>NSCameraUsageDescription</key><string>休息时用摄像头确认你做了起身动作。画面只在本机处理，不保存。</string>
+  <key>NSAppleEventsUsageDescription</key><string>DeskGuard reads the domain of the current browser tab to tell work sites from video sites. Only the domain is recorded, never the full address.</string>
+  <key>NSCameraUsageDescription</key><string>DeskGuard uses the camera during breaks to check that you did the moves. Images are processed on this Mac and never saved.</string>
 </dict></plist>
 PLIST
 codesign --force --sign - "$APP"
@@ -45,6 +45,7 @@ mkdir dist/tmp/dmg
 cp -R "$APP" dist/tmp/dmg/
 ln -s /Applications dist/tmp/dmg/Applications
 cp Resources/first-open.txt "dist/tmp/dmg/第一次打开请看这里.txt"
+cp Resources/first-open-en.txt "dist/tmp/dmg/Read me before opening.txt"
 hdiutil create -quiet -volname DeskGuard -srcfolder dist/tmp/dmg -format UDZO -ov "dist/DeskGuard-$VERSION.dmg"
 rm -rf dist/tmp
 echo "built dist/DeskGuard-$VERSION.dmg"

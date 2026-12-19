@@ -24,9 +24,19 @@ func prepareFiles() {
     }
 }
 
+// MARK: - Language
+
+/// The interface language: English, else Chinese.
+var english = false
+
+func L(_ zh: String, _ en: String) -> String { return english ? en : zh }
+
 // MARK: - Config
 
 struct Config {
+    /// "zh" or "en". Before the first save, follows the Mac's own language.
+    static var firstLanguage = (Locale.preferredLanguages.first ?? "").hasPrefix("zh") ? "zh" : "en"
+    var language = Config.firstLanguage
     var stretchIntervalMin = 50.0   // minutes of active work before a break
     var naturalBreakMin = 5.0       // away this long counts as a break and resets the timer
     var breakLockMin = 5.0          // break screen unlocks by itself after this
@@ -58,6 +68,8 @@ struct Config {
     static func load() -> Config {
         var c = Config()
         let obj = readObject()
+        // Settings saved before version 0.2 have no language; those versions were Chinese only.
+        if !obj.isEmpty { c.language = obj["language"] as? String == "en" ? "en" : "zh" }
         // Positive numbers only: a zero interval would fire reminders nonstop.
         func num(_ k: String, _ set: (Double) -> Void) {
             if let v = (obj[k] as? NSNumber)?.doubleValue, v > 0, v < 100_000 { set(v) }
@@ -92,6 +104,7 @@ struct Config {
             "maxMicPostpones": maxMicPostpones, "waterIntervalMin": waterIntervalMin, "weightKg": weightKg,
             "cupML": cupML, "dailyWaterTargetML": dailyWaterTargetML, "waterSnoozeMin": waterSnoozeMin,
             "dailyTargetHours": dailyTargetHours, "trackActivity": trackActivity, "trackSites": trackSites,
+            "language": language,
         ]
         obj.merge(mine) { $1 }
         let data = try JSONSerialization.data(withJSONObject: obj, options: [.prettyPrinted, .sortedKeys])

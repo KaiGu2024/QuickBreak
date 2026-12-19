@@ -1,0 +1,2 @@
+NSAppleEventsUsageDescription = "读取浏览器当前标签页的网站域名，用来区分工作网站和视频网站。只记域名，不记完整网址。";
+NSCameraUsageDescription = "休息时用摄像头确认你做了起身动作。画面只在本机处理，不保存。";

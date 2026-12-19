@@ -1,0 +1,16 @@
+Install
+1. Drag DeskGuard onto the Applications folder next to it.
+2. Open DeskGuard from Applications.
+
+macOS will block it the first time
+DeskGuard is free and open source and has no paid Apple developer signature, so macOS says it can't verify it.
+If you trust it:
+1. Click Done in the message (not Move to Trash).
+2. Open System Settings > Privacy & Security, scroll down to DeskGuard and click Open Anyway.
+3. Confirm with your Mac password. You only do this once.
+
+After it opens
+DeskGuard is in the menu bar at the top right (the 🧍 icon), not in the Dock.
+If you can't find the icon, open DeskGuard again and its settings window appears.
+
+Source code: https://github.com/poliscinotdatasci/DeskGuard

@@ -71,7 +71,7 @@ final class BreakController: NSObject {
             let content = NSView(frame: NSRect(origin: .zero, size: screen.frame.size))
             w.contentView = content
             if i == 0 { buildMain(in: content, camera: cameraOK) } else {
-                let l = makeLabel("休息时间 · 请看主屏幕", 28, .semibold)
+                let l = makeLabel(L("休息时间 · 请看主屏幕", "Break time · see your main screen"), 28, .semibold)
                 l.translatesAutoresizingMaskIntoConstraints = false
                 content.addSubview(l)
                 l.centerXAnchor.constraint(equalTo: content.centerXAnchor).isActive = true
@@ -84,14 +84,17 @@ final class BreakController: NSObject {
         if cameraOK {
             engine.onUpdate = { [weak self] r in self?.handle(r) }
         } else {
-            hint.stringValue = "摄像头不可用：时间到会自动解锁"
+            hint.stringValue = L("摄像头不可用：时间到会自动解锁", "Camera unavailable: this unlocks by itself when the time is up")
         }
         tickCountdown()
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in self?.tickCountdown() }
     }
 
     private func buildMain(in content: NSView, camera: Bool) {
-        howLabel.maximumNumberOfLines = 2
+        howLabel.maximumNumberOfLines = 3
+        howLabel.lineBreakMode = .byWordWrapping
+        howLabel.cell?.usesSingleLineMode = false
+        howLabel.cell?.wraps = true
         howLabel.preferredMaxLayoutWidth = 680
         var views: [NSView] = [header, nameLabel, howLabel]
         if camera {
@@ -126,9 +129,9 @@ final class BreakController: NSObject {
         }
         let skip = ClosureTarget { [weak self] in self?.skipExercise() }
         skipTarget = skip
-        let skipButton = NSButton(title: "这个动作认不出来，跳过", target: skip, action: #selector(ClosureTarget.fire))
+        let skipButton = NSButton(title: L("这个动作认不出来，跳过", "Not being recognized? Skip this move"), target: skip, action: #selector(ClosureTarget.fire))
         skipButton.bezelStyle = .rounded
-        let water = makeLabel("顺手倒杯水 💧", 16, .regular, NSColor(calibratedRed: 0.55, green: 0.8, blue: 1, alpha: 1))
+        let water = makeLabel(L("顺手倒杯水 💧", "Grab some water too 💧"), 16, .regular, NSColor(calibratedRed: 0.55, green: 0.8, blue: 1, alpha: 1))
         views += [progress, hint, skipButton, water, countdown]
         let stack = NSStackView(views: views)
         stack.orientation = .vertical
@@ -145,11 +148,11 @@ final class BreakController: NSObject {
 
     private func showExercise() {
         guard let ex = current else { return }
-        let parts = routine.map { $0.region.components(separatedBy: " ").first ?? $0.region }
-        header.stringValue = "第 \(index + 1) / \(routine.count) 个动作 · " + parts.enumerated().map {
-            $0.offset < index ? "✓\($0.element)" : ($0.offset == index ? "【\($0.element)】" : $0.element)
+        let parts = routine.map { $0.region.components(separatedBy: " · ").first ?? $0.region }
+        header.stringValue = L("第 \(index + 1) / \(routine.count) 个动作 · ", "Move \(index + 1) of \(routine.count) · ") + parts.enumerated().map {
+            $0.offset < index ? "✓\($0.element)" : ($0.offset == index ? L("【\($0.element)】", "[\($0.element)]") : $0.element)
         }.joined(separator: "  ")
-        nameLabel.stringValue = "\(ex.region)：\(ex.name)"
+        nameLabel.stringValue = L("\(ex.region)：\(ex.name)", "\(ex.region): \(ex.name)")
         howLabel.stringValue = ex.how
         progress.stringValue = " "
         meter.stringValue = " "
@@ -168,18 +171,18 @@ final class BreakController: NSObject {
         skeleton.update(r.points, good: s.meter != nil)
         progress.stringValue = s.text
         if !r.seen {
-            hint.stringValue = "看不到你：站到摄像头前，直到画面里出现骨架线"
+            hint.stringValue = L("看不到你：站到摄像头前，直到画面里出现骨架线", "Can't see you: stand in front of the camera until lines appear on your body")
         } else if s.meter == nil {
             hint.stringValue = ex.needs
         } else {
-            hint.stringValue = "骨架是绿色的，跟着做就行"
+            hint.stringValue = L("骨架是绿色的，跟着做就行", "Green lines mean you are being tracked. Follow along")
         }
         if let m = s.meter {
             let n = 10, filled = max(0, min(n, Int((m * Double(n)).rounded())))
-            meter.stringValue = "动作幅度  " + String(repeating: "█", count: filled)
-                + String(repeating: "░", count: n - filled) + (m >= 1 ? "  ✓ 到位" : "")
+            meter.stringValue = L("动作幅度  ", "Range  ") + String(repeating: "█", count: filled)
+                + String(repeating: "░", count: n - filled) + (m >= 1 ? L("  ✓ 到位", "  ✓ good") : "")
         } else {
-            meter.stringValue = "动作幅度  ░░░░░░░░░░"
+            meter.stringValue = L("动作幅度  ░░░░░░░░░░", "Range  ░░░░░░░░░░")
         }
         if s.ding { NSSound(named: "Tink")?.play() }
         if s.done { completeExercise(skipped: false) }
@@ -195,7 +198,7 @@ final class BreakController: NSObject {
             finish(done: true)
             return
         }
-        progress.stringValue = skipped ? "已跳过" : "✓ 完成，下一个"
+        progress.stringValue = skipped ? L("已跳过", "Skipped") : L("✓ 完成，下一个", "✓ Done, next one")
         pausedUntil = Date().addingTimeInterval(1.5)
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.showExercise() }
     }
@@ -208,7 +211,7 @@ final class BreakController: NSObject {
     private func tickCountdown() {
         let left = Int(deadline.timeIntervalSinceNow.rounded(.up))
         if left <= 0 { finish(done: false); return }
-        countdown.stringValue = String(format: "不做也行：%d:%02d 后自动解锁", left / 60, left % 60)
+        countdown.stringValue = String(format: L("不做也行：%d:%02d 后自动解锁", "Not now? Unlocks by itself in %d:%02d"), left / 60, left % 60)
     }
 
     private func finish(done: Bool) {
@@ -217,8 +220,8 @@ final class BreakController: NSObject {
         timer?.invalidate()
         engine.stop()
         if done {
-            nameLabel.stringValue = "全部完成 ✓"
-            howLabel.stringValue = "腰、腿、肩、颈都活动过了"
+            nameLabel.stringValue = L("全部完成 ✓", "All done ✓")
+            howLabel.stringValue = L("腰、腿、肩、颈都活动过了", "Neck, shoulders, back and legs all moved")
             progress.stringValue = " "
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { self.close(done: done) }
         } else {

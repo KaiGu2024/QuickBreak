@@ -1,0 +1,64 @@
+{
+  "settings": {
+    "idleCutoffSec": 180,
+    "pdfIdleCutoffSec": 480,
+    "pdfApps": ["net.sourceforge.skim-app.skim", "com.apple.Preview"],
+    "videoPenalty": 0.6,
+    "companionHosts": [],
+    "companionGapMin": 5,
+    "switchPenalty": 0.8,
+    "switchesPerMinute": 4,
+    "focusBlockMin": 25,
+    "focusPointsPerBlock": 6,
+    "focusMaxBlocks": 5
+  },
+  "weights": {"deep": 1.0, "shallow": 0.6, "neutral": 0.2, "distraction": 0.0},
+  "browsers": ["com.microsoft.edgemac", "com.google.Chrome", "com.apple.Safari"],
+  "categories": {
+    "deep": {
+      "bundleIds": [
+        "com.anthropic.claudefordesktop", "com.openai.chat",
+        "com.rstudio.desktop", "com.posit.rstudio",
+        "com.apple.Terminal", "com.googlecode.iterm2",
+        "com.microsoft.VSCode",
+        "net.sourceforge.skim-app.skim", "com.apple.Preview",
+        "org.zotero.zotero",
+        "com.microsoft.Word", "com.microsoft.Excel", "com.microsoft.Powerpoint",
+        "com.stata.stata18", "com.stata.stata17", "com.stata.stata19"
+      ],
+      "apps": ["Claude", "ChatGPT", "RStudio", "Terminal", "iTerm2", "Code", "Visual Studio Code",
+               "Skim", "Preview", "Zotero", "Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint",
+               "Stata", "StataMP", "StataSE", "StataBE", "Positron"],
+      "hosts": ["overleaf.com", "claude.ai", "chatgpt.com", "chat.openai.com",
+                "scholar.google.*",
+                "jstor.org", "cambridge.org", "tandfonline.com", "wiley.com", "sciencedirect.com",
+                "springer.com", "sagepub.com", "oup.com", "journals.uchicago.edu",
+                "ssrn.com", "nber.org", "github.com", "arxiv.org",
+                "cnki.net"]
+    },
+    "shallow": {
+      "bundleIds": ["com.apple.mail", "com.microsoft.Outlook", "com.apple.iCal",
+                    "us.zoom.xos", "com.microsoft.teams2", "com.microsoft.teams",
+                    "com.tinyspeck.slackmacgap", "com.tencent.xinWeChat",
+                    "com.getdropbox.dropbox", "com.google.drivefs"],
+      "apps": ["Mail", "Microsoft Outlook", "Calendar", "zoom.us", "Microsoft Teams", "Slack",
+               "WeChat", "微信", "Dropbox", "Google Drive"],
+      "hosts": ["mail.google.com", "calendar.google.com", "zoom.us", "teams.microsoft.com",
+                "slack.com", "outlook.office.com", "outlook.office365.com",
+                "dropbox.com", "notion.so", "feishu.cn", "dingtalk.com",
+                "drive.google.com", "docs.google.com"]
+    },
+    "distraction": {
+      "bundleIds": ["com.colliderli.iina", "org.videolan.vlc"],
+      "apps": ["IINA", "VLC"],
+      "hosts": ["youtube.com", "bilibili.com", "weibo.com", "douyin.com", "tiktok.com",
+                "netflix.com", "iqiyi.com", "youku.com", "x.com", "twitter.com",
+                "instagram.com", "facebook.com", "reddit.com", "xiaohongshu.com"]
+    },
+    "neutral": {
+      "bundleIds": ["com.apple.finder", "com.apple.systempreferences"],
+      "apps": ["Finder", "System Settings", "System Preferences"],
+      "hosts": []
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # QuickBreak
 
 <p align="center">
-  <a href="https://github.com/poliscinotdatasci/QuickBreak/releases/latest"><img src="https://img.shields.io/badge/%E2%AC%87%20%E4%B8%8B%E8%BD%BD%20DMG-2563EB?style=for-the-badge" alt="⬇ 下载 DMG" height="48"></a>
+  <a href="https://github.com/poliscinotdatasci/QuickBreak/releases/latest"><img src=".github/download-dmg.zh.svg" alt="⬇ 下载 DMG" width="250"></a>
   <br>
   <sub>macOS 11 或更新版本 · Apple 芯片和 Intel 都可以用 · 中文和英文界面</sub>
 </p>

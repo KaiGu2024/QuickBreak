@@ -1,10 +1,14 @@
 # QuickBreak
 
+<p align="center">
+  <a href="https://github.com/poliscinotdatasci/QuickBreak/releases/latest"><img src="https://img.shields.io/badge/%E2%AC%87%20%E4%B8%8B%E8%BD%BD%20DMG%20%C2%B7%20Download%20for%20Mac-2563EB?style=for-the-badge" alt="⬇ 下载 DMG · Download for Mac" height="48"></a>
+  <br>
+  <sub>macOS 11 or later · Apple silicon and Intel · English and Chinese</sub>
+</p>
+
 English | [中文](README.zh-CN.md)
 
 A Mac menu-bar app for people who sit at a computer all day. It makes you get up and move, and uses the camera to check that you really did. It also reminds you to drink water and scores each work day.
-
-**[Download the latest DMG](https://github.com/poliscinotdatasci/QuickBreak/releases/latest)** · macOS 11 or later, Apple silicon and Intel · English and Chinese
 
 ![The work report, with made-up sample data](docs/report-en.jpg)
 

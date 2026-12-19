@@ -1,10 +1,14 @@
 # QuickBreak
 
+<p align="center">
+  <a href="https://github.com/poliscinotdatasci/QuickBreak/releases/latest"><img src="https://img.shields.io/badge/%E2%AC%87%20%E4%B8%8B%E8%BD%BD%20DMG-2563EB?style=for-the-badge" alt="⬇ 下载 DMG" height="48"></a>
+  <br>
+  <sub>macOS 11 或更新版本 · Apple 芯片和 Intel 都可以用 · 中文和英文界面</sub>
+</p>
+
 [English](README.md) | 中文
 
 给整天坐在电脑前的人用的 Mac 菜单栏小工具：到点让你站起来活动，用摄像头确认你真的动了；顺便提醒喝水，并给每天的工作打分。
-
-**[下载最新版 DMG](https://github.com/poliscinotdatasci/QuickBreak/releases/latest)** · 需要 macOS 11 或更新版本，Apple 芯片和 Intel 都可以用 · 界面有中文和英文
 
 ![工作报告，图中是虚构的示例数据](docs/report.jpg)
 
